@@ -5,6 +5,8 @@ import * as THREE from "three";
 
 const MODEL_PATH = "/models/Octopus_toy.glb";
 const ALBEDO_PATH = "/models/octopus_toy_texture.png";
+/** Відстань камери в Bounds: більше margin → модель менша в кадрі (~15% від попередніх 1.35) */
+const FIT_MARGIN = 1.35 / 0.85;
 
 function prepareModel(root: THREE.Object3D, map: THREE.Texture) {
   map.colorSpace = THREE.SRGBColorSpace;
@@ -76,7 +78,7 @@ export function OctopusModel() {
   });
 
   return (
-    <Bounds fit clip margin={1.35} maxDuration={0.5}>
+    <Bounds fit clip margin={FIT_MARGIN} maxDuration={0.5}>
       <group ref={groupRef}>
         {/* GLB орієнтований «спиною» до дефолтної камери — розвертаємо на 180° по Y */}
         <group rotation={[0, Math.PI, 0]}>
